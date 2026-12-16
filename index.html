@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1a3a2a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>پینتو | بازی نقاشی و حدس</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+
+  <!-- لودینگ -->
+  <div id="loading-screen" class="screen active">
+    <div class="logo-big">پینتو</div>
+    <div class="loading-bar"><div class="loading-fill"></div></div>
+    <p class="loading-text">در حال آماده‌سازی...</p>
+  </div>
+
+  <!-- صفحه ورود اسم -->
+  <div id="login-screen" class="screen">
+    <div class="login-box">
+      <div class="login-logo">پینتو</div>
+      <p class="login-desc">برای شروع یک اسم انتخاب کن</p>
+      <input type="text" id="username-input" placeholder="اسم شما..." maxlength="12" autocomplete="off" />
+      <p id="username-error" class="error-text hidden">این اسم قبلاً گرفته شده</p>
+      <button class="menu-btn primary" id="btn-set-name">ورود به بازی</button>
+    </div>
+  </div>
+
+  <!-- منوی اصلی -->
+  <div id="main-menu" class="screen">
+    <div class="main-bg"></div>
+
+    <div class="profile-card">
+      <div class="avatar-big" id="main-avatar">🎨</div>
+      <div class="profile-name" id="main-name">بازیکن</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-icon">🎮</div>
+          <div class="stat-value" id="stat-games">0</div>
+          <div class="stat-label">بازی‌ها</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="stat-wins">0</div>
+          <div class="stat-label">بردها</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-icon">🪙</div>
+          <div class="stat-value" id="stat-coins">0</div>
+          <div class="stat-label">سکه‌ها</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modes-list">
+      <div class="mode-card">
+        <div class="mode-header random">
+          <span>🎲 بازی رندوم</span>
+        </div>
+        <p class="mode-desc">با بازیکن‌های تصادفی بازی کن (حداقل ۴ نفر)</p>
+        <button class="start-btn" id="btn-random-match">شروع بازی</button>
+      </div>
+
+      <div class="mode-card">
+        <div class="mode-header private">
+          <span>🔒 اتاق خصوصی</span>
+        </div>
+        <p class="mode-desc">اتاق بساز یا با کد وارد شو</p>
+        <button class="start-btn secondary" id="btn-private-room">ورود / ساخت</button>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <button class="nav-btn" id="btn-shop">
+        <span>🛒</span>
+        <span>فروشگاه</span>
+      </button>
+      <button class="nav-btn" id="btn-settings">
+        <span>⚙️</span>
+        <span>تنظیمات</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- صفحه اتاق خصوصی -->
+  <div id="private-menu" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="main-menu">← برگشت</button>
+      <h2>اتاق خصوصی</h2>
+    </div>
+    <div class="menu-content">
+      <button class="menu-btn primary" id="btn-create-room">
+        <span class="btn-icon">➕</span>
+        <span class="btn-text">ساخت اتاق جدید</span>
+      </button>
+      <div class="or-divider">یا با کد وارد شو</div>
+      <div class="join-box">
+        <input type="text" id="room-code-input" placeholder="کد اتاق" maxlength="6" />
+        <button class="menu-btn secondary" id="btn-join-room">ورود</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- صفحه انتظار (لابی) -->
+  <div id="lobby-screen" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" id="leave-room-btn">← خروج</button>
+      <h2 id="lobby-title">در حال پیدا کردن بازیکن...</h2>
+    </div>
+
+    <div class="lobby-content">
+      <div class="lobby-code-box" id="lobby-code-box">
+        کد اتاق: <strong id="lobby-code">------</strong>
+      </div>
+
+      <div class="players-grid" id="players-grid">
+        <!-- بازیکنان اینجا اضافه می‌شوند -->
+      </div>
+
+      <div class="lobby-status">
+        <p id="player-count">۱ / ۱۰</p>
+        <p id="lobby-hint">حداقل ۴ نفر برای شروع لازم است</p>
+        <div id="countdown-box" class="countdown-box hidden">
+          بازی تا <span id="countdown-num">۱۰</span> ثانیه دیگر شروع می‌شود...
+        </div>
+      </div>
+
+      <button class="menu-btn primary hidden" id="btn-start-game">شروع بازی</button>
+    </div>
+  </div>
+
+  <!-- صفحه فروشگاه -->
+  <div id="shop-screen" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="main-menu">← برگشت</button>
+      <h2>فروشگاه</h2>
+      <div class="coin-badge">🪙 <span id="shop-coins">0</span></div>
+    </div>
+    <div class="shop-list" id="shop-list">
+      <!-- آیتم‌ها -->
+    </div>
+  </div>
+
+  <!-- صفحه تنظیمات -->
+  <div id="settings-screen" class="screen">
+    <div class="top-bar">
+      <button class="back-btn" data-back="main-menu">← برگشت</button>
+      <h2>تنظیمات</h2>
+    </div>
+    <div class="settings-content">
+      <p class="settings-label">عکس پروفایل</p>
+      <div class="avatar-picker" id="avatar-picker"></div>
+      <p class="settings-label">اسم شما</p>
+      <div class="name-display" id="settings-name">—</div>
+    </div>
+  </div>
+
+  <!-- صفحه بازی -->
+  <div id="game-screen" class="screen">
+    <div class="game-header">
+      <div class="timer-box"><span id="timer">30</span></div>
+      <div class="round-info"><span id="round-text">راند ۱</span></div>
+      <div class="score-box">🪙 <span id="game-coins">0</span></div>
+    </div>
+
+    <div id="drawer-view" class="game-view hidden">
+      <div class="word-display">کلمه شما: <strong id="secret-word">---</strong></div>
+      <div class="canvas-container">
+        <canvas id="draw-canvas"></canvas>
+      </div>
+      <div class="draw-tools" id="draw-tools"></div>
+      <div class="drawer-warning">⚠️ نوشتن کلمه ممنوع است!</div>
+    </div>
+
+    <div id="guesser-view" class="game-view hidden">
+      <div class="canvas-container viewer">
+        <canvas id="view-canvas"></canvas>
+      </div>
+      <div class="options-grid" id="options-grid"></div>
+      <div class="guesser-status" id="guesser-status"></div>
+    </div>
+
+    <div id="round-result" class="game-view hidden">
+      <div class="result-card">
+        <h3 id="result-title">نتیجه راند</h3>
+        <p id="result-word">کلمه درست: ---</p>
+        <div class="result-table" id="result-scores"></div>
+        <button class="menu-btn primary" id="btn-next-round">ادامه</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <h3 id="modal-title">عنوان</h3>
+      <p id="modal-message">پیام</p>
+      <button class="menu-btn primary" id="modal-ok">باشه</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
